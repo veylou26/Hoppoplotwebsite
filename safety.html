@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety &amp; Privacy | HippoPlot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root {
+  --color-brand-900: #0B0D1A;
+  --color-accent: #E84B95;
+  --color-primary: #4A9BE8;
+  --color-cyan: #00d9ff;
+  --color-border: rgba(255,255,255,0.06);
+  --color-border-hover: rgba(255,255,255,0.12);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh; background: var(--color-brand-900);
+  color: rgba(255,255,255,0.85); font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased; line-height: 1.6;
+}
+::selection { background: rgba(232,75,149,0.3); color: #fff; }
+.bg-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-glow {
+  position: absolute; top: -240px; left: 50%; transform: translateX(-50%);
+  width: 760px; height: 540px;
+  background: radial-gradient(ellipse, rgba(0,217,255,0.06) 0%, transparent 70%);
+}
+.nav { position: relative; z-index: 2; border-bottom: 1px solid var(--color-border); background: rgba(11,13,26,0.72); }
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; height: 68px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.nav-logo-mark {
+  width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.nav-logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nav-logo span { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+.nav-logo-accent { color: var(--color-accent); }
+.nav-links { display: flex; gap: 22px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.current { color: #fff; }
+.nav-cta {
+  padding: 10px 16px; border-radius: 8px; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(135deg, var(--color-accent), #c73d76); color: #fff;
+  font-size: 13px; font-weight: 500; transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,75,149,0.3); }
+main.page { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 72px 24px 110px; }
+.kicker {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--color-cyan); margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--font-display); font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800; letter-spacing: -1.8px; line-height: 1.1; color: #fff; margin-bottom: 16px;
+}
+h1 .accent {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.lead { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.45); max-width: 720px; margin-bottom: 44px; }
+.icon {
+  width: 42px; height: 42px; border-radius: 11px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.icon svg { width: 22px; height: 22px; }
+.i-green { background: rgba(45,227,176,0.08); color: #2DE3B0; }
+.i-blue { background: rgba(74,155,232,0.1); color: var(--color-primary); }
+.i-pink { background: rgba(232,75,149,0.08); color: var(--color-accent); }
+.i-violet { background: rgba(139,120,246,0.1); color: #8B78F6; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+  border-radius: 16px; padding: 26px;
+}
+.card h2 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.card p { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.45); }
+.card a { color: var(--color-cyan); text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 22px; border-radius: 9px; font-family: var(--font-body);
+  font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.2s;
+}
+.btn-primary { background: linear-gradient(135deg, var(--color-accent), #c73d76); color: #fff; border: none; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,75,149,0.3); }
+.btn-ghost { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid var(--color-border-hover); }
+.btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .nav-inner { padding: 0 20px; }
+  main.page { padding: 48px 20px 80px; }
+}
+
+.sub-footer { position: relative; z-index: 1; border-top: 1px solid var(--color-border); margin-top: 24px; }
+.sub-footer-inner { max-width: 1040px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.4); }
+.sub-footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.sub-footer a:hover { color: #fff; }
+.sub-footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+</style>
+</head>
+<body>
+
+<div class="bg-wrap" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/">
+      <div class="nav-logo-mark"><img src="/assets/logo-192.png" alt="HippoPlot logo"></div>
+      <span>Hippo<span class="nav-logo-accent">Plot</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/plans">Plans</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a class="current" href="/safety">Safety</a></li>
+      <li><a href="/#support">Support</a></li>
+    </ul>
+    <a class="nav-cta" href="/early-access">Join the waiting list</a>
+  </div>
+</nav>
+
+<main class="page">
+  <span class="kicker">Safety &amp; privacy</span>
+  <h1>Built for <span class="accent">real neighborhoods</span></h1>
+  <p class="lead">HippoPlot is designed around trust: real local activity, optional location sharing, and tools that put you in control of what you see and share.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="icon i-green" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <h2>Moderated content</h2>
+      <p>Photos, videos and captions are checked automatically before they appear publicly, and our team reviews reports.</p>
+    </article>
+    <article class="card">
+      <div class="icon i-blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </div>
+      <h2>Location is your choice</h2>
+      <p>HippoPlot uses your location only with your permission, to show what's nearby. You can browse by choosing a city instead.</p>
+    </article>
+    <article class="card">
+      <div class="icon i-pink" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>
+      </div>
+      <h2>Report and block</h2>
+      <p>Report posts, events or people from inside the app, and block anyone you don't want to hear from.</p>
+    </article>
+    <article class="card">
+      <div class="icon i-violet" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg>
+      </div>
+      <h2>Your data, your call</h2>
+      <p>Delete your account from Settings at any time, or contact us to access or remove your data. See our <a href="/privacy">Privacy Policy</a>.</p>
+    </article>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/#support">Visit support</a>
+    <a class="btn btn-ghost" href="/about">About HippoPlot</a>
+  </div>
+</main>
+
+
+<footer class="sub-footer">
+  <div class="sub-footer-inner">
+    <span>&copy; 2026 MOHA TECHNOLOGIES LLC &middot; Clifton, New Jersey, USA &middot; <a href="mailto:support@hippoplot.com">support@hippoplot.com</a></span>
+    <nav class="sub-footer-links" aria-label="Footer">
+      <a href="/plans">Plans</a><a href="/about">About</a><a href="/safety">Safety</a><a href="/support">Support</a>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

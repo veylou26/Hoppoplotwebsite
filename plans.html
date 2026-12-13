@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans &amp; Pricing | HippoPlot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root {
+  --color-brand-900: #0B0D1A;
+  --color-accent: #E84B95;
+  --color-primary: #4A9BE8;
+  --color-cyan: #00d9ff;
+  --color-border: rgba(255,255,255,0.06);
+  --color-border-hover: rgba(255,255,255,0.12);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh; background: var(--color-brand-900);
+  color: rgba(255,255,255,0.85); font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased; line-height: 1.6;
+}
+::selection { background: rgba(232,75,149,0.3); color: #fff; }
+.bg-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-glow {
+  position: absolute; top: -240px; left: 50%; transform: translateX(-50%);
+  width: 760px; height: 540px;
+  background: radial-gradient(ellipse, rgba(232,75,149,0.07) 0%, transparent 70%);
+}
+.nav { position: relative; z-index: 2; border-bottom: 1px solid var(--color-border); background: rgba(11,13,26,0.72); }
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; height: 68px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.nav-logo-mark {
+  width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.nav-logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nav-logo span { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+.nav-logo-accent { color: var(--color-accent); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.current { color: #fff; }
+.nav-cta {
+  padding: 10px 16px; border-radius: 8px; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(135deg, var(--color-accent), #c73d76); color: #fff;
+  font-size: 13px; font-weight: 500; transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,75,149,0.3); }
+main.page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 24px 110px; }
+.kicker {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--color-cyan); margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--font-display); font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800; letter-spacing: -1.8px; line-height: 1.1; color: #fff; margin-bottom: 16px;
+}
+h1 .accent {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.lead { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.45); max-width: 720px; }
+.biz-layout {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px; align-items: stretch; margin-top: 48px;
+}
+.plan-card {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+  border-radius: 18px; padding: 28px;
+}
+.plan-card.featured {
+  background: rgba(255,255,255,0.045);
+  border-color: rgba(0,217,255,0.35);
+  box-shadow: 0 0 0 1px rgba(0,217,255,0.06), 0 18px 40px rgba(0,180,216,0.08);
+}
+.plan-tag {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.6px;
+  color: rgba(255,255,255,0.45); margin-bottom: 10px;
+}
+.plan-card.featured .plan-tag { color: var(--color-cyan); }
+.price { font-family: var(--font-display); font-size: 46px; font-weight: 800; letter-spacing: -2px; color: #fff; line-height: 1; }
+.price small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,0.4); }
+.price-note { font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.35); margin: 12px 0 20px; }
+.checklist { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; }
+.checklist li { position: relative; padding-left: 26px; margin-bottom: 9px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+.checklist li::before { content: '\2713'; position: absolute; left: 0; top: 0; color: var(--color-cyan); font-weight: 700; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 22px; border-radius: 9px; font-family: var(--font-body);
+  font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.2s;
+}
+.plan-btn { width: 100%; margin-top: auto; }
+.btn-primary { background: linear-gradient(135deg, var(--color-accent), #c73d76); color: #fff; border: none; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,75,149,0.3); }
+.btn-ghost { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid var(--color-border-hover); }
+.btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.03); }
+@media (max-width: 860px) { .nav-links { display: none; } }
+@media (max-width: 760px) { .biz-layout { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .nav-inner { padding: 0 20px; }
+  main.page { padding: 48px 20px 80px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.benefits { margin-top: 56px; padding: 36px; border-radius: 18px; background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); }
+.benefits h2 { font-family: var(--font-display); font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.8px; line-height: 1.2; color: #fff; margin-bottom: 14px; }
+.benefits > p { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 760px; }
+.benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.benefit h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.benefit p { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.5); }
+@media (max-width: 760px) { .benefit-grid { grid-template-columns: 1fr; } .benefits { padding: 26px 22px; } }
+
+.sub-footer { position: relative; z-index: 1; border-top: 1px solid var(--color-border); margin-top: 24px; }
+.sub-footer-inner { max-width: 1040px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.4); }
+.sub-footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.sub-footer a:hover { color: #fff; }
+.sub-footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+</style>
+</head>
+<body>
+
+<div class="bg-wrap" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/">
+      <div class="nav-logo-mark"><img src="/assets/logo-192.png" alt="HippoPlot logo"></div>
+      <span>Hippo<span class="nav-logo-accent">Plot</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a class="current" href="/plans">Plans</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/safety">Safety</a></li>
+      <li><a href="/#support">Support</a></li>
+    </ul>
+    <a class="nav-cta" href="/early-access">Join the waiting list</a>
+  </div>
+</nav>
+
+<main class="page">
+  <span class="kicker">Plans &amp; pricing</span>
+  <h1>Explore what’s <span class="accent">around you</span> — or put your business on the map</h1>
+  <p class="lead">Discover live local happenings, deals, and events around you for free — or upgrade to a Business plan to post in the main feed and reach nearby customers.</p>
+
+  <div class="biz-layout">
+    <article class="plan-card">
+      <div class="plan-tag">HippoPlot Discovery</div>
+      <div class="price">$0<small>/forever</small></div>
+      <p class="price-note">Free local discovery. Explore live activity, events, and deals happening nearby — no credit card required.</p>
+      <ul class="checklist">
+        <li>Browse the live local discovery feed</li>
+        <li>Discover nearby events, deals &amp; trending spots</li>
+        <li>Interactive live map &amp; proximity updates</li>
+        <li>Save favorite places &amp; follow local brands</li>
+        <li>Community interactions &amp; local check-ins</li>
+      </ul>
+      <a class="btn btn-ghost plan-btn" href="/early-access">Join the waiting list</a>
+    </article>
+
+    <article class="plan-card featured">
+      <div class="plan-tag">HippoPlot Business</div>
+      <div class="price">$59<small>/month</small></div>
+      <p class="price-note">New subscribers pay $1 for the first month, then $59/month. Card required. Cancel anytime.</p>
+      <ul class="checklist">
+        <li>Unlimited posts in the main feed</li>
+        <li>Unlimited event listings</li>
+        <li>Deals: post special offers with a Get Deal button</li>
+        <li>Action Button with your own custom label</li>
+        <li>Priority placement in the Feed &amp; Brand Circle</li>
+        <li>Live Updates at the top of your profile</li>
+        <li>Real-time post views, clicks, saves &amp; follower analytics</li>
+      </ul>
+      <p class="price-note" style="margin:0 0 20px">Subscriptions are purchased on the web from your HippoPlot business account. Payments are processed securely by Stripe.</p>
+      <a class="btn btn-primary plan-btn" href="/early-access">Get early access</a>
+    </article>
+  </div>
+
+  <section class="benefits" aria-labelledby="benefits-title">
+    <h2 id="benefits-title">Turn people nearby into customers through your door</h2>
+    <p>Most of your future customers already live, work or pass by within a few miles of you. HippoPlot puts your business in front of them at the moment they're deciding where to go: in a feed and on a map built around what's close by. Post today's special, a new arrival or tonight's event, and people nearby see it right away, tap your Action Button, save you for later, or follow you for your next update.</p>
+    <div class="benefit-grid">
+      <div class="benefit">
+        <h3>Be seen nearby</h3>
+        <p>Your posts, deals and events appear to people in your area, with priority placement in the Feed for HippoPlot Business accounts.</p>
+      </div>
+      <div class="benefit">
+        <h3>Bring them in today</h3>
+        <p>Deals, Live Updates and a custom Action Button (Book, Order, Get directions) turn a quick look into a visit.</p>
+      </div>
+      <div class="benefit">
+        <h3>Know what's working</h3>
+        <p>See real post views, button taps, saves and new followers, so you can post more of what brings people in.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="sub-footer">
+  <div class="sub-footer-inner">
+    <span>&copy; 2026 MOHA TECHNOLOGIES LLC &middot; Clifton, New Jersey, USA &middot; <a href="mailto:support@hippoplot.com">support@hippoplot.com</a></span>
+    <nav class="sub-footer-links" aria-label="Footer">
+      <a href="/plans">Plans</a><a href="/about">About</a><a href="/safety">Safety</a><a href="/support">Support</a>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

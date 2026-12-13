@@ -9,3 +9,8 @@
 /map /open-in-app 200
 /map/* /open-in-app 200
 /reset-password /open-in-app 200
+# Old V4 file names
+/hippoplot-with-access.html / 301
+/hippoplot-with-access / 301
+/business.html /plans 301
+/pricing /plans 301
